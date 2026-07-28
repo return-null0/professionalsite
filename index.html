@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Renaldo Hyacinthe — Software engineer focused on systems programming, distributed backend, and high-performance visual computing." />
   <title>Renaldo Hyacinthe — Software Engineer</title>
-  <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="canvas-container" aria-hidden="true"></div>
@@ -14,13 +14,13 @@
   <header class="header">
     <a class="hyperlink" href="https://renaldohyacinthe.me/"><h1 class="name-heading">RH</h1></a>
     <div class="svg-icons">
-      <a href="https://github.com/return-null0" target="_blank">
+      <a href="https://github.com/return-null0" target="_blank" aria-label="GitHub">
         <svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
         </svg>
       </a>
 
-      <a href="https://www.linkedin.com/in/renaldo-hyacinthe-094a56210/" target="_blank">
+      <a href="https://www.linkedin.com/in/renaldo-hyacinthe-094a56210/" target="_blank" aria-label="LinkedIn">
         <svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
           <rect x="2" y="9" width="4" height="12"></rect>
@@ -28,7 +28,7 @@
         </svg>
       </a>
 
-      <a href="mailto:mail@renaldohyacinthe.me">
+      <a href="mailto:mail@renaldohyacinthe.me" aria-label="Email">
         <svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
           <polyline points="22, 6 12,13 2, 6"></polyline>
@@ -38,7 +38,6 @@
   </header>
 
   <main class="container" id="main">
-    <!-- About / Hero (projects removed from hero) -->
     <section id="about" class="hero" aria-labelledby="about-heading">
       <div class="profile" role="img" aria-label="Portrait of Renaldo Hyacinthe">
         <img src="newlinkedin_cropped.jpg" alt="Portrait of Renaldo Hyacinthe" width="150" height="150" />
@@ -58,7 +57,6 @@
       </div>
     </section>
 
-    <!-- Projects (separate section only) -->
     <section id="projects" aria-labelledby="projects-heading">
       <div class="section-header">
         <h2 id="projects-heading">Projects</h2>
@@ -123,14 +121,13 @@
     <section id="contact" aria-labelledby="contact-heading">
       <div class="contact-left">
         <h3 id="contact-heading">Contact</h3>
-        <p>Open to systems and backend roles. For quick contact: email or LinkedIn below.</p>
+        <p>Feel free to reach out directly via email or connect with me on LinkedIn.</p>
         <div class="contact-links" role="list">
-          <a role="listitem" href="mailto:mail@renaldohyacinthe.me">mail@renaldohyacinthe.me</a>
+          <a role="listitem" href="mailto:mail@renaldohyacinthe.me">Email</a>
           <a role="listitem" href="https://www.linkedin.com/in/renaldo-hyacinthe-094a56210/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a role="listitem" href="https://github.com/return-null0" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-
       <div class="contact-right" aria-hidden="true"></div>
     </section>
 
@@ -143,7 +140,7 @@
   <script>
   (function(){
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || window.innerWidth < 600) return;
+    if (prefersReduced ) return;
 
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
@@ -168,10 +165,19 @@
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    function onResize(){ camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); }
+    function onResize(){ 
+      camera.aspect = window.innerWidth / window.innerHeight; 
+      camera.updateProjectionMatrix(); 
+      renderer.setSize(window.innerWidth, window.innerHeight); 
+    }
     window.addEventListener('resize', onResize, { passive: true });
 
-    function animate(){ points.rotation.y += 0.0009; points.rotation.x += 0.00035; renderer.render(scene, camera); requestAnimationFrame(animate); }
+    function animate(){ 
+      points.rotation.y += 0.0009; 
+      points.rotation.x += 0.00035; 
+      renderer.render(scene, camera); 
+      requestAnimationFrame(animate); 
+    }
     animate();
   })();
   </script>
